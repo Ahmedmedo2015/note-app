@@ -18,7 +18,10 @@ class _AddNewNodeState extends State<AddNewNode> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Add New Note"), centerTitle: true),
+      appBar: AppBar(
+        title: Text("Add New Note"),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: EdgeInsets.all(10),
         child: Column(
