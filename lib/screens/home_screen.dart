@@ -13,30 +13,53 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: Colors.blueGrey.shade100,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(top: 20, right: 20, bottom: 10, left: 20),
+          padding: EdgeInsets.only(
+            top: 20,
+            right: 20,
+            bottom: 10,
+            left: 20,
+          ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TextFormField(
                 decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.white,
-                  hintText: "Search...",
-                  prefixIcon: Icon(Icons.search),
-                ),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                     borderRadius: BorderRadius.circular(12),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    errorBorder: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    hintText: "Search...",
+                    prefixIcon: Icon(Icons.search)),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(
+                height: 20,
+              ),
               Text(
-                "All Todo",
+                "All ToDos",
                 style: TextStyle(
                   fontSize: 32,
-                   fontWeight: FontWeight.bold,
-                   ),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               BlocConsumer<DatabaseCubit, DatabaseState>(
                 listener: (context, state) {
                   if (state is UpdateNoteSuccessfully) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Note status updated")),
+                  const SnackBar(
+                    content:Text(
+                      "Note status updated",
+                    ) ,
+                    ),
                     );
                   }
                   if (state is DeleteNoteSuccessfully) {
@@ -46,26 +69,16 @@ class HomeScreen extends StatelessWidget {
                 builder: (context, state) {
                   var cubit = DatabaseCubit.get(context);
                   if (state is GetAllNotesLoading) {
-                    return Center(child: CircularProgressIndicator());
-                  } else if (state is GetAllNotesWithError) {
                     return Center(
-                      child: Column(
-                        children: [
-                          Text("Error while getting your notes"),
-                          TextButton(
-                            onPressed: () {
-                              cubit.getAllData();
-                            },
-                            child: Text("Reload"),
-                          ),
-                        ],
-                      ),
+                      child: CircularProgressIndicator(),
                     );
                   } else {
                     return Expanded(
                       child: ListView.builder(
                         itemBuilder: (context, index) {
-                          return NoteCard(note: cubit.allNotes[index]);
+                          return NoteCard(
+                            note: cubit.allNotes[index],
+                          );
                         },
                         itemCount: cubit.allNotes.length,
                       ),
@@ -80,12 +93,12 @@ class HomeScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.red,
         onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddNewNode()),
-          );
+          Navigator.push(context,MaterialPageRoute(builder: (context) => const AddNewNode()));
         },
-        child: Icon(Icons.add, color: Colors.white),
+        child: Icon(
+          Icons.add,
+        color: Colors.white,
+        ),
       ),
     );
   }
